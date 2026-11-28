@@ -2,6 +2,15 @@
 
 All approved updates are versioned with SemVer and annotated GitHub tags. New features increment the minor version; compatible fixes and maintenance increment the patch version. Interfaces remain under development before 1.0.0.
 
+## [0.6.2] - 2026-11-27
+
+### Changed
+
+- `just test` runs through `~/.shell/scripts/test-progress` when it is installed: results
+  stream with a live view, and each run is kept in `~/.local/state/test-progress`
+  (`TEST_PROGRESS_MODE=pane` or `events just test` picks the view). Without it the recipe
+  runs pytest as before.
+
 ## [0.6.1] - 2026-10-27
 
 ### Added
