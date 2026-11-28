@@ -8,9 +8,13 @@ default:
 setup:
     uv sync --locked
 
+# ~/.shell's test-progress shows the run live and keeps it (~/.local/state/test-progress);
+# without it, the plain runner
+tp := if path_exists(env_var("HOME") / ".shell/scripts/test-progress") == "true" { env_var("HOME") / ".shell/scripts/test-progress run --" } else { "" }
+
 # Run offline unit and integration tests.
 test *args:
-    uv run --locked pytest {{args}}
+    {{ tp }} uv run --locked pytest {{args}}
 
 # Check imports, basic correctness, and formatting.
 lint:
